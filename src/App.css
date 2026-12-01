@@ -9,6 +9,7 @@ body {
   background-color: #101014;
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 /* Main Container */
@@ -54,6 +55,10 @@ input:focus {
   border-color: #f5c518;
 }
 
+input::placeholder {
+  color: #888;
+}
+
 /* Search Button */
 button {
   padding: 14px 25px;
@@ -73,17 +78,13 @@ button:hover {
 }
 
 /* Loading and Error */
-.container h2 {
-  margin-bottom: 10px;
-}
-
 .container h3 {
   color: #ff5555;
   margin: 20px 0;
 }
 
 /* Movie Grid */
-.movie-List {
+.movie-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 25px;
@@ -109,9 +110,8 @@ button:hover {
 /* Movie Poster */
 .movie img {
   width: 100%;
-  height: auto;
+  height: 280px;
   object-fit: cover;
-  box-sizing: border-box;
   border-radius: 8px;
   margin-bottom: 15px;
 }
@@ -153,9 +153,13 @@ button:hover {
     width: 100%;
   }
 
-  .movie-List {
+  .movie-list {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+
+  .movie {
+    padding: 10px;
   }
 
   .movie img {
@@ -165,4 +169,8 @@ button:hover {
   .movie h2 {
     font-size: 15px;
   }
+}
+/* Make the wrapper div pass grid layout through to .movie cards */
+.movie-list > div {
+  display: contents;
 }
