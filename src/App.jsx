@@ -1,4 +1,4 @@
-import React, { use, useState } from 'react'
+import React, { useState } from 'react'
 import "./App.css"
 
 const App = () => {
@@ -15,9 +15,15 @@ const App = () => {
 
     try{
       setLoading(true);
+     setError("");      // Clear previous errors
+      setResult(null);   // Clear previous results
       const res = await fetch(url);
-      if(!res.ok) throw new Error("Movie Not Found");
+      if(!res.ok) throw new Error("Network response failed");
       const data = await res.json();
+      // OMDb returns Response: "False" when no movies match
+      if(data.Response==="False"){
+        throw new Error(data.Error||"Movie Not Found")
+      }
       setResult(data);
       console.log(data);
 
@@ -40,13 +46,15 @@ const App = () => {
             onChange={(e) => setSearch(e.target.value)}/>
             <button>Search</button>
           </form>
-
+{error && 
+    <div>{error}</div>
+}
           <div className="movie-list">
             {result && (
               <div>
                 {
                   result.Search.map((val)=>(
-                    <div className="movie">
+                    <div className="movie" key={val.imdbID}>
 
                       <img src={val.Poster} alt="" />
                       <h2>{val.Title}</h2>
